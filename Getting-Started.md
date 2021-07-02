@@ -1,5 +1,3 @@
-# Getting Started
-
 ## The ROS Training Environment
 
 Every version of ROS is tied to a particular version of Ubuntu (a Linux-based operating system). Throughout this course you will be working with "ROS Melodic Morenia" (or *ROS Melodic* for short) and Ubuntu 18.04 (Bionic Beaver).
