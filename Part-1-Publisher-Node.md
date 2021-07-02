@@ -1,5 +1,3 @@
-## A Basic Publisher Node
-
 <a name="code" />
 
 #### The Code
