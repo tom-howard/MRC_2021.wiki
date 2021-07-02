@@ -98,7 +98,7 @@ if __name__ == '__main__':
 
 ### An Alternative Implementation
 
-The above code uses a Python *Class structure*.  This approach will be very useful when we start to do more complex things later in the course, but for this exercise you could also achieve the same using the following simplified approach:
+The above code uses a Python *Class structure*, which becomes quite useful when we start to do more complex things with Python and ROS. This example is very simple however, so the following simplified approach would also work here:
 
 ```python
 #!/usr/bin/env python
@@ -110,7 +110,7 @@ def callback_function(data):
     print("Subscriber obtained the following message: \"{}\"".format(data.data))
 
 rospy.init_node('subscriber_node', anonymous=True)
-sub = rospy.Subscriber("natter", String, callback_function)
+sub = rospy.Subscriber("chatter", String, callback_function)
 rospy.loginfo("subscriber node is active...")
 
 rospy.spin()
