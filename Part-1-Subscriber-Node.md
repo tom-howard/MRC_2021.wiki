@@ -1,5 +1,3 @@
-## A Basic Subscriber Node
-
 <a name="code" />
 
 #### The Code
