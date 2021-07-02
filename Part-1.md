@@ -305,7 +305,7 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 
 1. In **TERMINAL 3** use the filesystem commands that were introduced earlier (`cd`, `ls` and `roscd`) to navigate to the `src` folder of the `pubsub_example` package that we created earlier.
 1. Use the same procedure as before to create a new empty Python file called `subscriber.py` and make it executable.
-1. Then, open the newly created `subscriber.py` file in Atom, paste in the code provided [here](Week-1-Subscriber-Node) and save it.  *Once again, it's important that you understand how this code works, so we have provided an [explainer](Week-1-Subscriber-Node#explainer) for this too.*
+1. Then, open the newly created `subscriber.py` file in Atom, paste in the code provided [here](Part-1-Subscriber-Node) and save it.  *Once again, it's important that you understand how this code works, so we have provided an [explainer](Part-1-Subscriber-Node#explainer) for this too.*
 
 1. Use `rosrun` (remember: `rosrun [package name] [script name]`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly then you should see a continuous stream of messages in the terminal.
     
