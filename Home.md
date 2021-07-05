@@ -8,6 +8,8 @@ This training was put together by Tom Howard and Alex Lucas, University Teaching
 
 ## Introducing the Robots
 
+<a name="tb3" />
+
 ### The TurtleBot3 Waffle
 
 In Parts 1 and 2, you will be working with a simulated version of the [TurtleBot3 Waffle](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) made by Robotis.  This is the 3rd generation robot in the [TurtleBot Family](http://wiki.ros.org/Robots/TurtleBot), which has been the reference hardware platform for ROS since 2010. It's therefore a great robot to use to learn ROS and at the University of Sheffield we have a number of TurtleBot3 Waffle Robots specifically for this:

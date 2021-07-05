@@ -108,5 +108,5 @@ If you don't see the `$` symbol, then this means that the terminal is actively r
 <p align="center">
   <strong>Navigating This Wiki:</strong><br />
   <a href="Home">&#8592; Welcome</a> |
-  <a href="Part-1">Part 1: ### &#8594;</a>
+  <a href="Part-1">Part 1: Getting to Grips with ROS (and Linux) &#8594;</a>
 </p>
