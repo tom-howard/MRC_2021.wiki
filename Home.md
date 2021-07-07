@@ -35,6 +35,8 @@ You can see one of these robots in action in [this video](https://digitalmedia.s
 * A 9-Axis Inertial Measurement Unit (or *IMU*) on-board the OpenCR Micro Controller board, which uses an accelerometer, gyroscope and magnetometer to measure the robot’s specific force, acceleration, and orientation. 
 * Encoders in each of the DYNAMIXEL wheel motors, allowing measurement of speed and rotation count for each of the wheels
 
+<a name="iiwa" />
+
 ### Kuku IIWA
 
 @AlexandrLucas if you have anything to add here then go for it!

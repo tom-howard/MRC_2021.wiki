@@ -26,6 +26,8 @@
       <img src="figures/pt1/gazebo_tb3_emptyworld.png">
     </p>
 
+<a name="teleop" />
+
 1. With your Gazebo Simulation up and running, return to the terminal application and open up a new Ubuntu terminal instance (**TERMINAL 2**) by pressing the *New Tab* button: 
     
     <p align="center">
@@ -360,6 +362,10 @@ The ROS Master *always* needs to be running in order for any other nodes to be a
 1. The launch file that you have just created should launch the `publisher.py` node, but not the `subscriber.py` node.  Add another `<node>` tag to the file, formatted in order to launch the subscriber node as well.
 1. The publisher and subscriber nodes and the *ROS Master* can now all be launched with the `roslaunch` command and the `pub_sub.launch` file that you have now created!
 1. Launch this in **TERMINAL 1** and then use `$ rosnode list` in **TERMINAL 2** to check that everything has worked correctly.
+
+<p align="center"><strong>~~~ End of Part 1 ~~~</strong></p>
+
+<a name="backup" />
 
 ## Saving your work
 
