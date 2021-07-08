@@ -8,7 +8,7 @@ We will also be programming robots using *Python*, but again, we'll help you out
 
 > **Note:** *ROS Melodic only (officially) supports Python 2, so we will be working with this version of Python here.*
 
-We'll be accessing the ROS Training Environment on University of Sheffield Desktop Computers in [The Diamond Building](https://www.sheffield.ac.uk/engineering/diamond/laboratories). While you won't be able to visit the Diamond building physically, you will be able to access the university machines remotely using the [University Remote Desktop Service](https://www.sheffield.ac.uk/it-services/remote/remote-desktop).
+We'll be accessing the ROS Training Environment on University of Sheffield Desktop Computers (in [The Diamond Building](https://www.sheffield.ac.uk/engineering/diamond/laboratories)). While you won't be able to visit the Diamond building physically, you will be able to access the university machines remotely using the [University Remote Desktop Service](https://www.sheffield.ac.uk/it-services/remote/remote-desktop).
 
 If you are already a student at the University of Sheffield then you will need to use your university account credentials to access this service (and make sure that you have already [set up MFA](https://sites.google.com/sheffield.ac.uk/mfa/setting-up-mfa?pli=1)). If you *aren't* a member of the university then you should have already been provided with a temporary computing account for this ROS training day, and you should use this to access the remote machines.
 
