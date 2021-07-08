@@ -2,7 +2,7 @@
 
 Every version of ROS is tied to a particular version of Ubuntu (a Linux-based operating system). Throughout this course you will be working with "ROS Melodic Morenia" (or *ROS Melodic* for short) and Ubuntu 18.04 (Bionic Beaver).
 
-*Not used Ubuntu/Linux before?* Don't worry, [Part 1](Part-1) will cover all the basic tools that you'll need to interact and work with ROS and Linux.
+> **Not used Ubuntu/Linux before?** *Don't worry, [Part 1](Part-1) will cover all the basic tools that you'll need to interact and work with ROS and Linux.*
 
 We will also be programming robots using *Python*, but again, we'll help you out with this too if you haven't used Python before.
 
