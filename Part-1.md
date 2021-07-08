@@ -101,7 +101,7 @@ From the output of `cat` in the step above you should have noticed that the cont
     ... 
     </launch>
     
-Within that, we also have (amongst other things) a `<node>` tag which tells ROS exactly what scripts or executables to launch *and* how to launch them:
+Within that, we also have (amongst other things) a `<node>` tag which tells ROS exactly what script (or *"executable"*) to launch *and* how to launch it:
     
     <node pkg="turtlebot3_teleop" type="turtlebot3_teleop_key" name="turtlebot3_teleop_keyboard"  output="screen">
     </node>
@@ -111,6 +111,8 @@ The attributes here have the following meaning:
 * `type`: The name of the script (or *ROS Node*) that we want to execute within that package
 * `name`: A descriptive name that we want to give to the ROS node (we can call it anything, as long as it's unique on the ROS network)
 * `output`: The place where any output from the node will be printed (either `screen` where the output will be printed to our terminal window, or `log` where the output will be printed to a log file)
+
+You can include multiple `<node>` tags in a `.launch` file in order to launch multiple nodes simultaneously.
 
 <a name="nodes" />
 
