@@ -209,7 +209,7 @@ In the following exercises we will create some simple publisher and subscriber n
 
 1. Now, use the `catkin_create_pkg` script to create a new package called `ros_training` which will have `std_msgs` and `rospy` as dependencies:
 
-        [TERMINAL 1] $ catkin_create_pkg ros_training std_msgs rospy
+        [TERMINAL 1] $ catkin_create_pkg ros_training rospy std_msgs
 
     ***What did the `catkin_create_pkg` tool just do?***  *(Hint: there are four things and it will have told you about them!)*
 
