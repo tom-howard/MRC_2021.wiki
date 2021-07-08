@@ -25,7 +25,7 @@ The University Desktop Machines run on Windows 10, and we'll be using the [Windo
 1. You should see a long list of PCs.  Any that have a blue "Connect" button next to them are available to use.
 1. Click on the "Connect" button next to an available machine.  This will download a `.rdp` file to your computer.
 1. Once downloaded, double click on the `.rdp` file and log in to the PC using your university account credentials (you may need to look out for an MFA notification on your MFA-linked device).
-1. Once you are logged into the remote machine follow the steps in the [Launching WSL](#run_wsl) Section below to launch the WSL-ROS environment for these practical sessions. 
+1. Once you are logged into the remote machine follow the steps in the [Launching WSL Section below](#run_wsl) to launch the WSL-ROS environment for these practical sessions. 
 1. At the end of the session, close the RDP connection and then close the Remote Desktop Connection app on your own machine.
 
 <a name="run_wsl" />
