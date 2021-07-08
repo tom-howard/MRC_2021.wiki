@@ -100,7 +100,7 @@ Another topic that should have appeared when you ran the `rostopic list` command
         [TERMINAL 3] $ rosrun com2009_odometry_example robot_end_pose.py
 
     The output of this node should provide you with a summary of how the robot's odometry has just changed in between running the two `com2009_odometry_example` nodes.  The `start` and `end` columns provide a summary of the odometry data that was obtained before and after the robot was moved and the `delta` column shows the difference between the two.  ***Which odometry parameters haven't changed, and is this as you would expect (considering the robot's principal axes [as illustrated above](#fig_principal_axes))?***
-1. Press `Ctrl+C` in **TERMINAL 2**, **3** and **2b**, to stop the `robot_start_pose`, `robot_end_pose` and `turtlebot3_teleop` nodes and close down the window containing **TERMINAL 2b**.
+1. Press `Ctrl+C` in **TERMINAL 2**, **3** and **2b**, to stop the `robot_start_pose`, `robot_end_pose` and `turtlebot3_teleop` nodes and close down the **TERMINAL 2b** window.
 
 <a name="odometry" />
 
@@ -116,7 +116,7 @@ This provides information about the *type* of message used on this topic:
 
 We can find out more about this using the `rosmsg info` command:
 
-    rosmsg info nav_msgs/Odometry
+    $ rosmsg info nav_msgs/Odometry
 
 Which tells us that the `nav_msgs/Odometry` message contains four *base* elements:
 
