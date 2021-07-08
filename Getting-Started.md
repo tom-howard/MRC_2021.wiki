@@ -62,9 +62,9 @@ The tab that is opened when the Windows Terminal app launches is an *Ubuntu Term
 
 <a name="backup" />
 
-### Backing up Your Work
+### Backing up your work
 
-Before you log off a university machine *make sure that you run a backup script* before you close down the WSL-ROS environment, so that any work that you have done is not lost and can be accessed again from a different university computer. Running the backup script is easy, simply run the command below from any WSL-ROS Terminal Instance:
+It's a good idea to make sure that you ***back up any work*** that you do in this environment regularly *and* before you close down the WSL-ROS environment. Make sure that you run the following backup script so that any work that you have done is not lost and can be accessed again from a different university computer. Running the backup script is easy, simply run the command below from any WSL-ROS Terminal Instance:
 
     rosbackup.sh
 
