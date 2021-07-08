@@ -86,7 +86,7 @@ Enter `Y` to continue where you left off earlier, or `N` to start from a fresh i
 
 If you want to resume on a *different* university machine then hopefully you [backed up your work as above](#backup) before logging off earlier. Once you have [launched the WSL-ROS environment](#first_run) on the new machine, then you can run a restore script to populate the fresh environment with the ROS files that you have created previously:
 
-    rosrestore.sh
+    $ rosrestore.sh
 
 ## A Quick Introduction to the Linux Terminal
 
