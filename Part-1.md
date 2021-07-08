@@ -120,7 +120,7 @@ You can include multiple `<node>` tags in a `.launch` file in order to launch mu
 
 ## The *Publisher-Subscriber* communication method 
 
-A ROS Robot may have hundreds of individual nodes running simultaneously to carry out all its necessary operations and actions. Each node runs independently, but uses *ROS communication methods* to communicate and share data with other nodes on the system. In the next exercise we will create our own ROS package and start to build some scripts which will leverage this communication method.
+A ROS Robot may have hundreds of individual nodes running simultaneously to carry out all its necessary operations and actions. Each node runs independently, but uses *ROS communication methods* to communicate and share data with other nodes on the system. In the following exercises we will create our own ROS package and start to build some nodes which will leverage this communication method.
 
 <a name="ex3" />
 
