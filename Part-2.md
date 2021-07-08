@@ -5,9 +5,8 @@
 * [Exercise 1: Interpreting Odometry data](#ex1)
 * [Exercise 2: Processing Odometry data](#ex2)
 * [Exercise 3: Moving a robot from the command line](#ex3)
-* [Exercise 4: Creating a velocity controller node](#ex4)
-* [Exercise 5: Using *RViz* to *Visualise* LiDAR Data](#ex5)
-* [Exercise 6: "Closed-Loop Control"](#ex6)
+* [Exercise 4: Creating a velocity controller](#ex4)
+* [Exercise 5: "Closed-Loop Control"](#ex5)
 
 ## Getting Started
 
@@ -63,7 +62,7 @@ It's also worth noting that the robot has the following **maximum velocity limit
 
 In the previous session you learnt how to [list all the topics that are currently active on a ROS system](Part-1#rostopic).  Open up a new terminal instance (**TERMINAL 2**) and use what you learnt here to list all of the topics that are active on your ROS system *now*, as a result of you launching the Gazebo simulation in the step above.
 
-***Which topic in the list do you think could be used to control the velocity of the robot?  Use the `rostopic info` command on the topic to find out more about it.***
+***Which topic in the list do you think could be used to control the velocity of the robot? (refer back to [this exercise in Part 1](Part-1#rqt_graph_fig) for a hint!) Use the `rostopic info` command on the topic to find out more about it.***
 
 The topic you have identified should use a message of the `geometry_msgs/Twist` type. You will have to send messages of this type to this topic in order to make the robot move. [Use the `rosmsg` command as you did earlier](Part-1#rosmsg) to find out more about the format of this message.
 
@@ -153,7 +152,7 @@ All this data is defined in terms of the principal axes illustrated in [the figu
 
 #### Exercise 2: Processing Odometry data
 
-Earlier you learnt how to create a package and build simple nodes in Python to publish and subscribe to messages on a topic.
+Earlier you learnt how to create a package and build simple nodes in Python to publish and subscribe to messages on a topic. We'll expand on this now to develop an *odometry subscriber*.
 
 1. Navigate to the `src` directory of the `ros_training` package that you created earlier:
 
@@ -196,9 +195,9 @@ As we discovered earlier, the `/cmd_vel` topic is expecting *linear* and *angula
 
 <a name="ex4" />
 
-#### Exercise 4: Creating a velocity controller node
+#### Exercise 4: Creating a velocity controller
 
-You will now create another node to control the motion of your TurtleBot3 by publishing messages to the `/cmd_vel` topic. You created a publisher node in Part 1, and you can use this as a starting point.
+You will now create another node to control the motion of your TurtleBot3 by publishing messages to the `/cmd_vel` topic. [You created a publisher node in Part 1](Part-1#ex4), and you can use this as a starting point.
 
 1. In **TERMINAL 2** ensure that you are still located within the `src` folder of your `ros_training` package. You could use `pwd` to check your current working directory, where the output should look like this:
 
@@ -219,71 +218,71 @@ You will now create another node to control the motion of your TurtleBot3 by pub
 
 ## The LiDAR Sensor and `LaserScan` Data
 
-You will also recall from the [Introducing the Robots](Home#tb3) Section of this Wiki that the robot here is equipped with a *LiDAR sensor* which tells us how far away from the robot any obstacles are in it's environment. The [Kuka IIWA Robot Arm](Home#iiwa) that you will be working with during the challenge over the next two days is also equipped with a LiDAR sensor, so it's relevant to you now to know how to deal with the data that this sensor generates and what this all means.  In this section we'll talk about this in relation to the TurtleBot3 robot, but the principles are the same and should be transferrable to the robot arm system.
+You will also recall from the [Introducing the Robots](Home#tb3) Section of this Wiki that the robot here is equipped with a *LiDAR sensor* which tells us how far away from the robot any obstacles are in it's environment. The [Kuka IIWA Robot Arm](Home#iiwa) that you will be working with during the challenge over the next two days is also equipped with a LiDAR sensor, so it's relevant to you now to know how to deal with the data that this sensor generates and what this all means.  In this section we'll talk about this in relation to the TurtleBot3 robot, but the principles are the same and should be transferable to the robot arm system.
 
-<a name="ex5" />
+<a name="rviz" />
 
-#### Exercise 5: Using *RViz* to *Visualise* LiDAR Data
+### Visualising LiDAR Data (with *RViz*)
 
 We're going to place the robot in a more interesting environment now, so you'll need to make sure that you close down the Gazebo simulation that is currently running.  The best way to do this is to go to **TERMINAL 1** and enter `Ctrl+C` to close down the Gazebo processes.  It may take a bit of time, but the Gazebo window will close down after 30 seconds or so of doing this.  You should also stop any other nodes that might still be running too. 
 
-1. Return to **TERMINAL 1** and enter the following to launch a new simulation:
+Return to **TERMINAL 1** and enter the following to launch a new simulation:
 
-        [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_world.launch
+    [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_world.launch
     
-    A new Gazebo simulation should now be launched with a Turtlebot3 Waffle in a new arena:
+A new Gazebo simulation should now be launched with a Turtlebot3 Waffle in a new arena:
 
-    <p align="center">
-      <img src="figures/pt2/gazebo_tb3_world.png">
-    </p>
+<p align="center">
+    <img src="figures/pt2/gazebo_tb3_world.png">
+</p>
 
-1. In **TERMINAL 2** we then need to launch a *"Bringup"* package for the TurtleBot3, which launches a number of key processes for the robot to make it fully functional:
+In **TERMINAL 2** we then need to launch a *"Bringup"* package for the TurtleBot3, which launches a number of key processes for the robot to make it fully functional:
 
-        [TERMINAL 2] $ roslaunch turtlebot3_bringup turtlebot3_remote.launch
+    [TERMINAL 2] $ roslaunch turtlebot3_bringup turtlebot3_remote.launch
 
-1. In a new terminal instance (**TERMINAL 3**), enter the following:
+In a new terminal instance (**TERMINAL 3**), enter the following:
 
-        [TERMINAL 3] $ rosrun rviz rviz -d `rospack find turtlebot3_description`/rviz/model.rviz
+    [TERMINAL 3] $ rosrun rviz rviz -d `rospack find turtlebot3_description`/rviz/model.rviz
     
-    A new window should now open:
+A new window should now open:
 
-    <p align="center">
-      <img src="figures/pt2/rviz_tb3.png".
-    </p>
+<p align="center">
+    <img src="figures/pt2/rviz_tb3.png".
+</p>
 
-    This is *RViz*, which is a ROS tool that allows us to *visualise* the data being measured by a robot in real-time.  The red dots scattered around the robot represent *laser displacement data* which is measured by the LiDAR sensor. The LiDAR sensor spins continuously, sending out laser pulses as it does so, which are reflected back to the sensor from nearby objects.  The time taken for the pulses to return can be used to determine how far away the object that reflected it is.  Because the LiDAR sensor spins and performs this process continuously, a full 360&deg; scan of the environment can be made.  In this case (because we are working in simulation here) the data represents the objects surrounding the robot in its *simulated environment*, so you should notice that the red dots produce an outline that resembles the objects in the world that is being simulated in Gazebo.
+This is *RViz*, which is a ROS tool that allows us to *visualise* the data being measured by a robot in real-time.  The red dots scattered around the robot represent *laser displacement data* which is measured by the LiDAR sensor. The LiDAR sensor spins continuously, sending out laser pulses as it does so, which are reflected back to the sensor from nearby objects.  The time taken for the pulses to return can be used to determine how far away the object that reflected it is.  Because the LiDAR sensor spins and performs this process continuously, a full 360&deg; scan of the environment can be made.  In this case (because we are working in simulation here) the data represents the objects surrounding the robot in its *simulated environment*, so you should notice that the red dots produce an outline that resembles the objects in the world that is being simulated in Gazebo.
     
-1. Next, open up a new terminal instance (**TERMINAL 4**).  Laser displacement data from the LiDAR sensor is published by the robot to the `/scan` topic. We can use the `rostopic info` command to find out more about the nodes that are publishing and subscribing to this topic, as well as the *type* of message that is being published to the `/scan` topic:
+Next, open up a new terminal instance (**TERMINAL 4**).  Laser displacement data from the LiDAR sensor is published by the robot to the `/scan` topic. We can use the `rostopic info` command to find out more about the nodes that are publishing and subscribing to this topic, as well as the *type* of message that is being published to the `/scan` topic:
 
-        [TERMINAL 4] $ rostopic info /scan
+    [TERMINAL 4] $ rostopic info /scan
 
-            Type: sensor_msgs/LaserScan
+        Type: sensor_msgs/LaserScan
 
-            Publishers:
-             * /gazebo (http://localhost:#####/)
+        Publishers:
+            * /gazebo (http://localhost:#####/)
 
-            Subscribers:
-             * /rviz_1610979795703407300 (http://localhost:#####/) 
+        Subscribers:
+            * /rviz_##### (http://localhost:#####/) 
 
-1. As we can see from above, `/scan` messages are of the `sensor_msgs/LaserScan` type, and we can find out more about this message type using the `rosmsg info` command:
+As we can see from above, `/scan` messages are of the `sensor_msgs/LaserScan` type, and we can find out more about this message type using the `rosmsg info` command:
 
-        [TERMINAL 4]: $ rosmsg info sensor_msgs/LaserScan
+    [TERMINAL 4]: $ rosmsg info sensor_msgs/LaserScan
 
-            std_msgs/Header header
-              uint32 seq
-              time stamp
-              string frame_id
-            float32 angle_min
-            float32 angle_max
-            float32 angle_increment
-            float32 time_increment
-            float32 scan_time
-            float32 range_min
-            float32 range_max
-            float32[] ranges
-            float32[] intensities 
+        std_msgs/Header header
+            uint32 seq
+            time stamp
+            string frame_id
+        float32 angle_min
+        float32 angle_max
+        float32 angle_increment
+        float32 time_increment
+        float32 scan_time
+        float32 range_min
+        float32 range_max
+        float32[] ranges
+        float32[] intensities 
 
-### Interpreting `/scan` (LiDAR) Data
+### Interpreting `LaserScan` (LiDAR) Data
 
 `LaserScan` is a standardised ROS message type that any ROS Robot can use to publish data that it obtains from a Laser Displacement Sensor such as the LiDAR on the TurtleBot3.  You can find [the full definition of the `sensor_msgs/LaserScan` message here](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/LaserScan.html).
 
@@ -297,7 +296,7 @@ Consider a simplified example here, taken from a TurtleBot3 robot in a much smal
   <img src="figures/pt2/lidar_illustrated.png">
 </p>
 
-As illustrated in the figure, we can associate each data-point within the `ranges` array to an *angular position* by using the `angle_min`, `angle_max` and `angle_increment` values that are also provided within the `LaserScan` message.  We can use the `rostopic echo` command to drill down into these elements of the message specifically and find out what their values are:
+As illustrated in the figure, we can associate each data-point of the `ranges` array to an *angular position* by using the `angle_min`, `angle_max` and `angle_increment` values that are also provided within the `LaserScan` message.  We can use the `rostopic echo` command to drill down into these elements of the message specifically and find out what their values are:
 
 <a name="echo_scan_variables" />
 
@@ -315,7 +314,7 @@ As illustrated in the figure, we can associate each data-point within the `range
 
 Compare the values here with [the figure above](#fig_lidar).
 
-> **Note:** *The `-n1` option here makes the `rostopic echo` command print only one message, this is appropriate for the values that we are looking at here, because they don't change in real-time (they are constant for this particular sensor).* 
+> **Note:** *The `-n1` option here makes the `rostopic echo` command print only one message, this is appropriate for the message parameters that we are looking at here, because they don't change in real-time (they are constant for this particular sensor).* 
 
 The `ranges` array contains 360 values in total: a distance measurement at every 1&deg; (an `angle_increment` of 0.0175 radians) around the robot. The first value in the `ranges` array (`ranges[0]`) is the distance to the nearest object directly in front of the robot (i.e. at &theta; = 0 radians, or `angle_min`). The last value in the `ranges` array (`ranges[359]`) is the distance to the nearest object at 359&deg; (i.e. &theta; = 6.283 radians, or `angle_max`) from the front of the robot. If, for example, we were to obtain the 65th value in the `ranges` array, that is: `ranges[65]`, we know that this would represent the distance to the nearest object at an angle of 65&deg; (1.138 radians) from the front of the robot (anti-clockwise).
 
@@ -329,9 +328,9 @@ What you may also notice is several `inf` values scattered around the array.  Th
 
 Stop the `rostopic echo` command from running in the terminal window by entering `Ctrl+C`.
 
-<a name="ex6" />
+<a name="ex5" />
 
-#### Exercise 6: "Closed-Loop Control"
+#### Exercise 5: "Closed-Loop Control"
 
 Using the LiDAR data and what we now know about how to make a robot move, we are now going to construct a new node that will make the robot turn on the spot until it is directly facing a pillar in an environment.  Close down all ROS processes that are currently running in all terminals before you start on this. 
 
@@ -362,7 +361,6 @@ Using the LiDAR data and what we now know about how to make a robot move, we are
 1. Your node should make the robot turn on the spot (slowly) until it detects (from the `LaserScan` data) that it is directly facing the box that you have placed nearby. Use a `shutdown_function()` to make the robot stop and terminate the node once the correct condition is met.
 
 <p align="center"><strong>~~~ End of Part 2 ~~~</strong></p>
-
 
 ## Saving your work
 

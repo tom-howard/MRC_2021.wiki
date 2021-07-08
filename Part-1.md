@@ -150,11 +150,13 @@ You should currently have three terminal windows active: the first in which you 
 
     A new window should open, displaying something similar to the following (hover over the diagram to enable colour highlighting, as shown below):
 
+    <a name="rqt_graph_fig" />
+
     <p align="center">
       <img src="figures/pt1/rqt_graph.png" >
     </p>
 
-    This tool shows us that the `/turtlebot3_teleop_keyboard` and `/gazebo` nodes are communicating with one another.  The direction of the arrow tells us that the `/turtlebot3_teleop_keyboard` node is a *Publisher* and the `/gazebo` node is a *Subscriber*. The two nodes communicate via a *ROS Topic*, in this case the `/cmd_vel` topic, and on this topic the `/turtlebot3_teleop_keyboard` node publishes *messages*.
+    This tool shows us that the `/turtlebot3_teleop_keyboard` and `/gazebo` nodes are communicating with one another.  The direction of the arrow tells us that the `/turtlebot3_teleop_keyboard` node is a *Publisher* and the `/gazebo` node is a *Subscriber*. The two nodes communicate via a *ROS Topic*, in this case the `/cmd_vel` topic, and on this topic the `/turtlebot3_teleop_keyboard` node publishes *messages* to make the robot move.
 
 1. We can find out more about the `/cmd_vel` topic by using the `rostopic` *ROS command*. In a new terminal instance (**TERMINAL 4**) type the following:
 
