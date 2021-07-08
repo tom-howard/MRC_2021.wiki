@@ -148,7 +148,7 @@ You should currently have three terminal windows active: the first in which you 
     
     (you might notice some error messages here, but don't worry about them)
 
-    A new window should open, displaying something similar to the following (hover over the diagram to enable colour highlighting):
+    A new window should open, displaying something similar to the following (hover over the diagram to enable colour highlighting, as shown below):
 
     <p align="center">
       <img src="figures/pt1/rqt_graph.png" >
