@@ -72,7 +72,7 @@ This will create an archive of your [Linux Home Directory](#home_dir).
 
 <a name="wsl_return" />
 
-### Returning to or Re-Launching WSL-ROS
+### Returning to or re-launching WSL-ROS
 
 Simply [launch the WSL-ROS environment](#first_run) again if you happen to have closed it down. You will be presented with the following message:
 
