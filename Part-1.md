@@ -341,7 +341,7 @@ The ROS Master *always* needs to be running in order for any other nodes to be a
 
 ## Launch files
 
-*Launch files* allow us to launch *multiple* ROS Nodes *simultaneously* using the `roslaunch` command. The added bonus is that launch files will *also* launch the ROS Master, if it isn't already running! We use the `roslaunch` command to execute launch files, much like you did in [Exercise 1](#ex1].  You'll now create a launch file of your own to invoke all of the ROS functionality that you have created so far...
+*Launch files* allow us to launch *multiple* ROS Nodes *simultaneously* using the `roslaunch` command. The added bonus is that launch files will *also* launch the ROS Master (if it isn't already running). We use the `roslaunch` command to execute launch files, much like you did in [Exercise 1](#ex1).  You'll now create a launch file of your own to invoke all of the ROS functionality that you have created so far...
 
 <a name="ex6" />
 
