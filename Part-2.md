@@ -362,6 +362,8 @@ Using the LiDAR data and what we now know about how to make a robot move, we are
 
 <p align="center"><strong>~~~ End of Part 2 ~~~</strong></p>
 
+<a name="backup" />
+
 ## Saving your work
 
 Once again, save the work you have done here by running the following script in any idle WSL-ROS Terminal Instance (incase you need to restore it later):
