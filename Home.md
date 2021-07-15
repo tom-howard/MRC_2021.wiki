@@ -43,8 +43,10 @@ KUKA is well-known manufacturer of industrial robots and solutions for factory a
 LBR stands for "Leichtbauroboter" (German for lightweight robot), iiwa for "intelligent industrial work assistant".  
 
 <p align="center">
-  <img src="figures/home/KUKA_iiwa.jpg"> <i> Photo: KUKA </i>
-  <img src="figures/home/KUKA_iiwa_joints.webp"> <i> Image: Clearpath Robotics </i>  
+  <img src="figures/home/KUKA_iiwa.jpg"> <br>
+  <i> Photo: KUKA </i> <br>
+  <img src="figures/home/KUKA_iiwa_joints.webp"> <br>
+  <i> Image: Clearpath Robotics </i> <br>
 </p>
 
 **Features:**
