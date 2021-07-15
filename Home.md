@@ -38,10 +38,13 @@ You can see one of these robots in action in [this video](https://digitalmedia.s
 <a name="iiwa" />
 
 ### KUKA LBR iiwa
-In Part 3 of this tutorial (and in the actual challenge!) You will be working with KUKA's _LBR iiwa_ robotic arm. KUKA is well-known manufacturer of industrial robots and solutions for factory automation, and LBR iiwa is the first series-produced industrial robot (premiered in 2013), specifically for safe Human-Robot Collaboration (HRC). LBR stands for "Leichtbauroboter" (German for lightweight robot), iiwa for "intelligent industrial work assistant".  
+In Part 3 of this tutorial (and in the actual challenge!) you will be working with KUKA's _LBR iiwa_ robotic arm.
+KUKA is well-known manufacturer of industrial robots and solutions for factory automation, and LBR iiwa is the first series-produced industrial robot (premiered in 2013), aimed specifically at safe Human-Robot Collaboration (HRC).
+LBR stands for "Leichtbauroboter" (German for lightweight robot), iiwa for "intelligent industrial work assistant".  
 
 <p align="center">
-  <img src="figures/home/KUKA-iiwa.jpg"> Photo: KUKA
+  <img src="figures/home/KUKA_iiwa.jpg"> <i> Photo: KUKA </i>
+  <img src="figures/home/KUKA_iiwa_joints.webp"> <i> Image: Clearpath Robotics </i>  
 </p>
 
 **Features:**
