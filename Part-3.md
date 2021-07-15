@@ -30,7 +30,7 @@ This communication method can be summarised as follows:
   <img src="figures/pt3/action_msgs.png">
 </p>
 
-A client can ask for a certain robotic action to be performed by publishing a ***Goal*** to the server (via the same ROS topics and messages that you are already familiar with). On receipt of this, the server will perform the action, providing ***Feedback*** data to the client as it does so. Based on this feedback, the client can choose to abort the action at any time by publishing a ***Cancel*** message back to the server. If all is good however, and the server completes the action, then it will publish a ***Result*** to the client once it has completed the task successfully (show-off!).  Throughout all this, the *Action Framework* (i.e. the processes that allow this Action mechanism to function) also broadcasts a generic ***Status*** signal to the ROS network as a more generalised indication of action progress (to echo the *Feedback* and *Result*, but with no real specifics). 
+A client can ask for a certain robotic action to be performed by publishing a ***Goal*** to the server (via the same ROS topics and messages that you are already familiar with). On receipt of this, the server will perform the action, providing ***Feedback*** data to the client as it does so. Based on this feedback, the client can choose to abort the action at any time by publishing a ***Cancel*** message back to the server. If all is good however, and the server completes the action, then it will publish a ***Result*** to the client once it has completed the task successfully (show-off!).  Throughout all this, the *Action Framework* (i.e. the processes that allow this Action mechanism to function) also broadcasts a generic ***Status*** signal to the ROS network as a more generalised indication of action progress (to echo the *Feedback* and *Result*, but with no real specifics).
 
 Here's a fairly quick exercise to illustrate a fairly simple Action in action!
 
@@ -51,9 +51,9 @@ Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the e
 1. Next, open up a *new terminal instance* from **TERMINAL 1** by pressing the "New Tab" button whilst pressing the `Shift` key (or use the `Ctrl+Shift+N` keyboard shortcut). We'll call this one **WT(B)**:
 
 1. In **WT(B)** have a look at all the topics that are currently active on the ROS network (you should know exactly how to do this by now!)
-  
+
     <a name="action_msgs" />
-    
+
     You should notice 5 items in that list with the `/camera_sweep_action_server` prefix:
 
         /camera_sweep_action_server/cancel
@@ -67,8 +67,8 @@ Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the e
 1. ROS Actions use *topic messages*, so we can tap into the ROS network and observe the messages being published to these in exactly the same way as we have done in Parts 1 and 2 using `rostopic echo`.  In order to monitor some of these messages now, we'll launch a couple more separate terminal instances, so that we can view a few things simultaneously:
     1. From **WT(B)**, launch an additional terminal instance by, once again, pressing the "New Tab" button whilst holding the `Shift` key (or using the `Ctrl+Shift+N` keyboard shortcut). This one will be **WT(C)**.
     1. Do this *again* from **WT(C)** to launch *another terminal instance* which we'll call **WT(D)**.
-    1. You should now have *four* Windows Terminal applications open! Arrange these so that they are all visible: 
-        
+    1. You should now have *four* Windows Terminal applications open! Arrange these so that they are all visible:
+
         <p align="center">
           <img src="figures/pt3/four_win_terms.png">
         </p>
@@ -114,15 +114,15 @@ Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the e
 1. Now, in **WT(B)**:
     1. Cancel the `rostopic pub` command by entering `Ctrl+C`
     1. Navigate to the image directory that we created earlier:
-            
+
             [WT(B)] $ cd ~/myrosdata/week5_images
-            
+
     1. Have a look at the contents of the directory using `ll` (a handy alias for the `ls` command):
-    
+
             [WT(B)] $ ll
-            
+
         You should see the same number of image files in there as you requested with the `image_count` parameter.
-    
+
     1. Launch `eog` in this directory and click through all the images to review the snaps that the robot has taken:
 
             [WT(B)] $ eog .
@@ -134,20 +134,46 @@ Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the e
 
 ### ROS Actions and Robot Arms
 
-ROS Actions are great for making a robot perform a pre-defined task that may take a bit of time to complete. This may be quite a complex task that has the potential to fail, or might need to be safely terminated in the event of other external factors or events taking place. The Action Framework makes this possible through the ability to cancel (or *preempt*) the behaviour that has been requested. This method is therefore perfect for applications such as robot arms, where we might invoke an action to make an arm move to a certain place, pick up a certain item or adopt a particular pose, but where we can be confident that we can easily stop the behaviour mid-way through, if required. 
+ROS Actions are great for making a robot perform a pre-defined task that may take a bit of time to complete. This may be quite a complex task that has the potential to fail, or might need to be safely terminated in the event of other external factors or events taking place. The Action Framework makes this possible through the ability to cancel (or *preempt*) the behaviour that has been requested. This method is therefore perfect for applications such as robot arms, where we might invoke an action to make an arm move to a certain place, pick up a certain item or adopt a particular pose, but where we can be confident that we can easily stop the behaviour mid-way through, if required.
 
-You'll therefore be interacting with ROS Actions during the challenge over the next two days as you work with the KUKA IIWA Robot Arm. You won't necessarily need to know all the specifics that we have talked about here about how ROS Actions work in order to bring the robot arm to life, but it's worth appreciating what's going on here.
+You'll therefore be interacting with ROS Actions during the challenge over the next two days as you work with the KUKA iiwa Robot Arm. You won't necessarily need to know all the specifics that we have talked about here about how ROS Actions work in order to bring the robot arm to life, but it's worth appreciating what's going on here.
 
-The exercises that follow here will help you to get to grips with how to work with the KUKA IIWA robot arm and interact with the APIs that you will work with during the challenge to bring this to life (safely!).  
+The exercises that follow here will help you to get to grips with how to work with the KUKA iiwa robot arm and interact with the APIs that you will work with during the challenge to bring this to life (safely!).  
 
-## Working with the KUKA IIWA robot arm
+## Working with the KUKA iiwa robot arm
+
+To start working with the second robot in this tutorial, the KUKA iiwa robot arm, we will have to switch to a different set of packages.
+Assuming you have **TERMINAL 1** open (if not, just open one), navigate to directory called `iiwa_stack_ws` in the home folder:
+
+    [TERMINAL 1] $ cd ~/iiwa_stack_ws
+
+This is a dedicated workspace for the so-called 'iiwa stack', a collection of packages developed for programming the iiwa robot in ROS, both in the real world and in the simulator.  
+The stack is based on **MoveIt**, an industry standard ROS library for programming industrial robots, specifically manipulators. It consists of a large collection of tools, covering motion planning, manipulation, 3D perception, kinematics, control and navigation.  
+
+For the purposes of this tutorial, we look at one of the simplest MoveIt user interfaces, a Python-based Move Group Interface.
+This package is available in the `code` section of this repo, simply clone it using the following commands to get started:
+
+    [TERMINAL 1] $ cd ~/iiwa_stack_ws/src
+    [TERMINAL 1] $ git clone https://github.com/tom-howard/MRC_2021
+    [TERMINAL 1] $ catkin build
+
+The package contains a launch file to launch a model of "iiwa14" in Gazebo and a collection of Python scripts that focus on three particular ways of controlling the iiwa arm:
+  * Directly by specifying a joint pose.
+  * Specifying a target pose in space for the IK-solver to produce a trajectory.  
+  * Planning a path with a set of waypoints in Cartesian coordinates for the end-effector to go through, subject to given parameters and constrains.
+
+The rest of the features is out of the scope of this guide and can be explored directly in the iiwa stack.
 
 <a name="ex2" />
 
-#### Exercise 2: ###
+#### Exercise 2: Launching the iiwa arm in simulation ###
 
+Use the launch file to bring up an iiwa model simulated in Gazebo
 
+    [TERMINAL 1] $ roslaunch mrc_moveit_tutorial iiwa_moveit.launch
 
+You can see the progress in the terminal output as different elements are being launched. There might be some warnings and an error about the `p` gain — don't worry about that for now.
+In addition, this should open 2 new windows: a Gazebo client with a model of the iiwa robot in an empty world, and an Rviz window showing Motion Planning interface panel.
 
 <a name="ex3" />
 

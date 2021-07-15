@@ -21,9 +21,9 @@ If you happen to have changed to a different university machine since [Part 1](P
 ### Launching the Robot Simulation
 
 1. In the terminal enter the following command to launch a simulation of a TurtleBot3 Waffle in an empty world:  
-        
+
         [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
-    
+
     A Gazebo simulation window should open and within this you should see a TurtleBot3 Waffle in empty space:
 
     <p align="center">
@@ -75,7 +75,7 @@ As we learnt above, the TurtleBot3 can only generate *linear* velocity in the **
 Another topic that should have appeared when you ran the `rostopic list` command above is `/odom`. This topic contains *Odometry data*, which is also essential for robot navigation and is a basic feedback signal, allowing a robot to approximate its location.
 
 1. In **TERMINAL 2** use the `rostopic echo` command to display the odometry data currently being published by our simulated robot:
-        
+
         [TERMINAL 2] $ rostopic echo -c /odom
 
     Expand the terminal window as necessary so that you can see the whole topic message (it starts with `header` and ends with `---`).  ***What does the `-c` option in the command above actually do?***
@@ -84,14 +84,14 @@ Another topic that should have appeared when you ran the `rostopic list` command
 
         [TERMINAL 2b] $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 
-1. In **TERMINAL 2b** enter `A` a couple of times to make the robot rotate on the spot.  Observe how the odometry data changes (in **TERMINAL 2**).  Is there anything in the `twist` part of the `/odom` message that corresponds to the `angular vel` that you are setting in **TERMINAL 2b**? 
+1. In **TERMINAL 2b** enter `A` a couple of times to make the robot rotate on the spot.  Observe how the odometry data changes (in **TERMINAL 2**).  Is there anything in the `twist` part of the `/odom` message that corresponds to the `angular vel` that you are setting in **TERMINAL 2b**?
 1. Now press the `S` key to halt the robot, then press `W` a couple of times to make the robot drive forwards.  How does the `twist` part of the message now correspond to the `linear vel` setting in **TERMINAL 2b**?
-1. Now press `D` a couple of times and your robot should start to move in a circle.  What linear and angular velocities are you requesting in **TERMINAL 2b** and how are these represented in the `twist` part of the `/odom` message?  What about the `pose` part of the message?  How is this data changing as your robot moves in a circular path, ***what do you think this tells you?*** 
-1. Press `S` in **TERMINAL 2b** to halt the robot (but leave the keyboard teleop node running).  Then, press `Ctrl+C` in **TERMINAL 2** to shutdown the `rostopic echo` node. 
-1. Next, with the robot stationary, use `rosrun` to run a Python node that takes a snapshot of the robot's current odometry data: 
+1. Now press `D` a couple of times and your robot should start to move in a circle.  What linear and angular velocities are you requesting in **TERMINAL 2b** and how are these represented in the `twist` part of the `/odom` message?  What about the `pose` part of the message?  How is this data changing as your robot moves in a circular path, ***what do you think this tells you?***
+1. Press `S` in **TERMINAL 2b** to halt the robot (but leave the keyboard teleop node running).  Then, press `Ctrl+C` in **TERMINAL 2** to shutdown the `rostopic echo` node.
+1. Next, with the robot stationary, use `rosrun` to run a Python node that takes a snapshot of the robot's current odometry data:
 
         [TERMINAL 2] $ rosrun com2009_odometry_example robot_start_pose.py
-        
+
     ***Consider the output of this node and what this tells you about what the node is actually doing.***
 1. Now (using the keyboard teleop node in **TERMINAL 2b**), drive your robot back to the origin of its world (where the blue, green and red lines meet).
 1. Now, from the window containing **TERMINAL 2**, open a new terminal window (**TERMINAL 3**) to run another Python node to take another snapshot of the robot's current odometry data. This node will now also compare this to the data obtained by the `robot_start_pose` node that was launched earlier:
@@ -137,8 +137,8 @@ Which tells us that the `nav_msgs/Odometry` message contains four *base* element
 ```python
 from tf.transformations import euler_from_quaternion
 
-(roll, pitch, yaw) = euler_from_quaternion([orientation.x, 
-                     orientation.y, orientation.z, orientation.w], 
+(roll, pitch, yaw) = euler_from_quaternion([orientation.x,
+                     orientation.y, orientation.z, orientation.w],
                      'sxyz')
 ```
 
@@ -165,7 +165,7 @@ Earlier you learnt how to create a package and build simple nodes in Python to p
 1. [In the same way as last time](Part-1#chmod), make this file executable using the Linux `chmod` command.
 1. Launch Atom (`$ atm`), open the `odom_subscriber.py` file and copy the [basic subscriber code](Part-1-Subscriber-Node).
 1. Now, edit the code to *subscribe to* and *print out* odometry data to the terminal:
-    * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data. Be aware that the `Odometry` message is part of the `nav_msgs` library. If you need help, have a look at [this explainer](Part-2-Odometry-Explained). 
+    * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data. Be aware that the `Odometry` message is part of the `nav_msgs` library. If you need help, have a look at [this explainer](Part-2-Odometry-Explained).
     * Your Python node should convert the raw odometry data to a <code>(x,y,&#952;<sub>z</sub>)</code> format using the `euler_from_quaternion` function from the `tf.transformations` library (remember that <code>&#952;<sub>z</sub></code> is the same as *Yaw*).  If you aren't sure how to do this, why not have a look at the source code for the `com2009_odometry_example` nodes that you used in [Exercise 1](#ex1).  Remember that you can navigate to this package using the `roscd` command, and then locate the source code contained with it (in the `src` directory).
 1. Launch your node using `rosrun`.  Observe how the output of your node (the formatted odometry data) changes whilst you move the robot around again using the `turtlebot3_teleop` node (do this in **TERMINAL 3**).
 1. Stop your `subscriber.py` node in **TERMINAL 2** and the `turtlebot3_teleop` node in **TERMINAL 3** by entering `Ctrl+C` in each of the terminals.
@@ -212,24 +212,24 @@ You will now create another node to control the motion of your TurtleBot3 by pub
 1. Open up this file with Atom to edit it. Copy and paste the contents of [the publisher node from Part 1](Part-1-Publisher-Node) into the new `move_circle.py` file to get you started, if you want to. Then edit the code to achieve the following:
     * Make your TurtleBot3 move in a circle with a path radius of 0.5m.
     * The Python node needs to publish `Twist` messages to the `/cmd_vel` topic in order to make the TurtleBot move. Have a look at [this usage example](Part-2-Twist-Example).
-    * Remember ([as mentioned earlier](#tb3_max_vels)) that for our robots, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s. 
+    * Remember ([as mentioned earlier](#tb3_max_vels)) that for our robots, the maximum linear velocity (`linear.x`) is 0.26 m/s, and the maximum angular velocity (`angular.z`) is 1.82 rad/s.
     * Make sure that you code your `shutdown_function()` correctly so that the robot stops moving when the node is shutdown (via `Ctrl+C` in the terminal that launched it).
 1. Create a launch file to launch this *and* your `odom_subscriber.py` node simultaneously with a single `roslaunch` command. Refer to [the launch file that you created in Part 1](Part-1#ex6) for a reminder on how to do this.
 
 ## The LiDAR Sensor and `LaserScan` Data
 
-You will also recall from the [Introducing the Robots](Home#tb3) Section of this Wiki that the robot here is equipped with a *LiDAR sensor* which tells us how far away from the robot any obstacles are in it's environment. The [Kuka IIWA Robot Arm](Home#iiwa) that you will be working with during the challenge over the next two days is also equipped with a LiDAR sensor, so it's relevant to you now to know how to deal with the data that this sensor generates and what this all means.  In this section we'll talk about this in relation to the TurtleBot3 robot, but the principles are the same and should be transferable to the robot arm system.
+You will also recall from the [Introducing the Robots](Home#tb3) Section of this Wiki that the robot here is equipped with a *LiDAR sensor* which tells us how far away from the robot any obstacles are in it's environment. The [Kuka iiwa Robot Arm](Home#iiwa) that you will be working with during the challenge over the next two days is also equipped with a LiDAR sensor, so it's relevant to you now to know how to deal with the data that this sensor generates and what this all means.  In this section we'll talk about this in relation to the TurtleBot3 robot, but the principles are the same and should be transferable to the robot arm system.
 
 <a name="rviz" />
 
 ### Visualising LiDAR Data (with *RViz*)
 
-We're going to place the robot in a more interesting environment now, so you'll need to make sure that you close down the Gazebo simulation that is currently running.  The best way to do this is to go to **TERMINAL 1** and enter `Ctrl+C` to close down the Gazebo processes.  It may take a bit of time, but the Gazebo window will close down after 30 seconds or so of doing this.  You should also stop any other nodes that might still be running too. 
+We're going to place the robot in a more interesting environment now, so you'll need to make sure that you close down the Gazebo simulation that is currently running.  The best way to do this is to go to **TERMINAL 1** and enter `Ctrl+C` to close down the Gazebo processes.  It may take a bit of time, but the Gazebo window will close down after 30 seconds or so of doing this.  You should also stop any other nodes that might still be running too.
 
 Return to **TERMINAL 1** and enter the following to launch a new simulation:
 
     [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_world.launch
-    
+
 A new Gazebo simulation should now be launched with a Turtlebot3 Waffle in a new arena:
 
 <p align="center">
@@ -243,7 +243,7 @@ In **TERMINAL 2** we then need to launch a *"Bringup"* package for the TurtleBot
 In a new terminal instance (**TERMINAL 3**), enter the following:
 
     [TERMINAL 3] $ rosrun rviz rviz -d `rospack find turtlebot3_description`/rviz/model.rviz
-    
+
 A new window should now open:
 
 <p align="center">
@@ -251,7 +251,7 @@ A new window should now open:
 </p>
 
 This is *RViz*, which is a ROS tool that allows us to *visualise* the data being measured by a robot in real-time.  The red dots scattered around the robot represent *laser displacement data* which is measured by the LiDAR sensor. The LiDAR sensor spins continuously, sending out laser pulses as it does so, which are reflected back to the sensor from nearby objects.  The time taken for the pulses to return can be used to determine how far away the object that reflected it is.  Because the LiDAR sensor spins and performs this process continuously, a full 360&deg; scan of the environment can be made.  In this case (because we are working in simulation here) the data represents the objects surrounding the robot in its *simulated environment*, so you should notice that the red dots produce an outline that resembles the objects in the world that is being simulated in Gazebo.
-    
+
 Next, open up a new terminal instance (**TERMINAL 4**).  Laser displacement data from the LiDAR sensor is published by the robot to the `/scan` topic. We can use the `rostopic info` command to find out more about the nodes that are publishing and subscribing to this topic, as well as the *type* of message that is being published to the `/scan` topic:
 
     [TERMINAL 4] $ rostopic info /scan
@@ -262,7 +262,7 @@ Next, open up a new terminal instance (**TERMINAL 4**).  Laser displacement data
             * /gazebo (http://localhost:#####/)
 
         Subscribers:
-            * /rviz_##### (http://localhost:#####/) 
+            * /rviz_##### (http://localhost:#####/)
 
 As we can see from above, `/scan` messages are of the `sensor_msgs/LaserScan` type, and we can find out more about this message type using the `rosmsg info` command:
 
@@ -280,7 +280,7 @@ As we can see from above, `/scan` messages are of the `sensor_msgs/LaserScan` ty
         float32 range_min
         float32 range_max
         float32[] ranges
-        float32[] intensities 
+        float32[] intensities
 
 ### Interpreting `LaserScan` (LiDAR) Data
 
@@ -307,14 +307,14 @@ As illustrated in the figure, we can associate each data-point of the `ranges` a
     $ rostopic echo /scan/angle_max -n1
     6.28318977356
     ---
-    
+
     $ rostopic echo /scan/angle_increment -n1
     0.0175019223243
     ---
 
 Compare the values here with [the figure above](#fig_lidar).
 
-> **Note:** *The `-n1` option here makes the `rostopic echo` command print only one message, this is appropriate for the message parameters that we are looking at here, because they don't change in real-time (they are constant for this particular sensor).* 
+> **Note:** *The `-n1` option here makes the `rostopic echo` command print only one message, this is appropriate for the message parameters that we are looking at here, because they don't change in real-time (they are constant for this particular sensor).*
 
 The `ranges` array contains 360 values in total: a distance measurement at every 1&deg; (an `angle_increment` of 0.0175 radians) around the robot. The first value in the `ranges` array (`ranges[0]`) is the distance to the nearest object directly in front of the robot (i.e. at &theta; = 0 radians, or `angle_min`). The last value in the `ranges` array (`ranges[359]`) is the distance to the nearest object at 359&deg; (i.e. &theta; = 6.283 radians, or `angle_max`) from the front of the robot. If, for example, we were to obtain the 65th value in the `ranges` array, that is: `ranges[65]`, we know that this would represent the distance to the nearest object at an angle of 65&deg; (1.138 radians) from the front of the robot (anti-clockwise).
 
@@ -324,7 +324,7 @@ Finally, use the `rostopic echo` command again to display the `ranges` portion o
 
 The main thing you'll notice here is that there's way too much information, updating far too quickly for it to be of any real use!  As you have already seen though, it is the numbers that are flying by here that are represented by red dots in RViz.  Flick over to the RViz screen to have another look at this.  As you'll no doubt agree, this is a much more useful way to visualise the `ranges` data, and illustrates how useful RViz can be for interpreting what your robot can *see* in real-time.
 
-What you may also notice is several `inf` values scattered around the array.  This represents sensor readings that were *greater than* the distance specified by `range_max`, so the sensor couldn't report a distance measurement in these cases. 
+What you may also notice is several `inf` values scattered around the array.  This represents sensor readings that were *greater than* the distance specified by `range_max`, so the sensor couldn't report a distance measurement in these cases.
 
 Stop the `rostopic echo` command from running in the terminal window by entering `Ctrl+C`.
 
@@ -332,7 +332,7 @@ Stop the `rostopic echo` command from running in the terminal window by entering
 
 #### Exercise 5: "Closed-Loop Control"
 
-Using the LiDAR data and what we now know about how to make a robot move, we are now going to construct a new node that will make the robot turn on the spot until it is directly facing a pillar in an environment.  Close down all ROS processes that are currently running in all terminals before you start on this. 
+Using the LiDAR data and what we now know about how to make a robot move, we are now going to construct a new node that will make the robot turn on the spot until it is directly facing a pillar in an environment.  Close down all ROS processes that are currently running in all terminals before you start on this.
 
 1. Launch the empty world environment again using the following command in **TERMINAL 1**:
 
