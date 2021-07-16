@@ -40,15 +40,23 @@ Here's a fairly quick exercise to illustrate a fairly simple Action in action!
 
 Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the environment and take pictures for us!
 
-1. First, you'll need to create a new directory on the WSL-ROS filesystem, rather un-intuitively called `week5_images`, nested within a directory called `myrosdata`:
+1. First, you'll need to quickly pull down an update to one of the packages that are installed on the WSL-ROS system:
 
-        [TERMINAL 1] $ mkdir -p ~/myrosdata/week5_images
+	1. In **TERMINAL 1**, navigate to the `com2009_actions` package directory:
 
-1. In **TERMINAL 1**,  use the following launch file to launch the robot into a simulated world and *also* launch an action server at the same time:
+			[TERMINAL 1] $ cd ~/catkin_ws/src/com2009/com2009_actions
+	
+	1. Then pull down the updates from GitHub:
+
+			[TERMINAL 1] $ git pull
+		
+		Sorted!
+
+1. Now, use the following launch file to launch the robot into a simulated world and *also* launch an action server at the same time:
 
         [TERMINAL 1] $ roslaunch com2009_actions turtlebot3.launch
 
-1. Next, open up a *new terminal instance* from **TERMINAL 1** by pressing the "New Tab" button whilst pressing the `Shift` key (or use the `Ctrl+Shift+N` keyboard shortcut). We'll call this one **WT(B)**:
+1. Next, open up a *new Windows Terminal instance* from the Windows Start Menu (as you did earlier). We'll call this one **WT(B)**:
 
 1. In **WT(B)** have a look at all the topics that are currently active on the ROS network (you should know exactly how to do this by now!)
 
@@ -65,8 +73,8 @@ Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the e
     Do these look familiar from [the figure above](#action_msgs)?!
 
 1. ROS Actions use *topic messages*, so we can tap into the ROS network and observe the messages being published to these in exactly the same way as we have done in Parts 1 and 2 using `rostopic echo`.  In order to monitor some of these messages now, we'll launch a couple more separate terminal instances, so that we can view a few things simultaneously:
-    1. From **WT(B)**, launch an additional terminal instance by, once again, pressing the "New Tab" button whilst holding the `Shift` key (or using the `Ctrl+Shift+N` keyboard shortcut). This one will be **WT(C)**.
-    1. Do this *again* from **WT(C)** to launch *another terminal instance* which we'll call **WT(D)**.
+    1. Launch an additional terminal instance from the Windows Start Menu again. This one will be **WT(C)**.
+    1. Do this *again* to launch *yet another* terminal instance which we'll call **WT(D)**.
     1. You should now have *four* Windows Terminal applications open! Arrange these so that they are all visible:
 
         <p align="center">
@@ -113,9 +121,9 @@ Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the e
     ***Keep an eye on all four terminal instances.  What do you notice happening in each of them?***
 1. Now, in **WT(B)**:
     1. Cancel the `rostopic pub` command by entering `Ctrl+C`
-    1. Navigate to the image directory that we created earlier:
+    1. Navigate to the directory that the images have just been created in:
 
-            [WT(B)] $ cd ~/myrosdata/week5_images
+            [WT(B)] $ cd ~/myrosdata/actions
 
     1. Have a look at the contents of the directory using `ll` (a handy alias for the `ls` command):
 
