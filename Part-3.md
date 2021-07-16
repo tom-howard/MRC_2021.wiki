@@ -148,7 +148,7 @@ Assuming you have **TERMINAL 1** open (if not, just open one), navigate to direc
     [TERMINAL 1] $ cd ~/iiwa_stack_ws
 
 This is a dedicated workspace for the so-called 'iiwa stack', a collection of packages developed for programming the iiwa robot in ROS, both in the real world and in the simulator.  
-The stack is based on **MoveIt**, an industry standard ROS library for programming industrial robots, specifically manipulators. It consists of a large collection of tools, covering motion planning, manipulation, 3D perception, kinematics, control and navigation.  
+The stack is based on **MoveIt**, an industry standard ROS library for programming industrial robots, specifically manipulators. It covers various areas, including motion planning, manipulation, 3D perception, kinematics, control and navigation.  
 
 For the purposes of this tutorial, we look at one of the simplest MoveIt user interfaces, a Python-based Move Group Interface.
 This package is available in the `code` section of this repo, simply clone it using the following commands to get started:
@@ -157,7 +157,7 @@ This package is available in the `code` section of this repo, simply clone it us
     [TERMINAL 1] $ git clone https://github.com/tom-howard/MRC_2021
     [TERMINAL 1] $ catkin build
 
-The package contains a launch file to launch a model of "iiwa14" in Gazebo and a collection of Python scripts that focus on three particular ways of controlling the iiwa arm:
+The package contains a launch file to launch a model of "iiwa14" in Gazebo and some Python scripts that focus on three particular ways of controlling the iiwa arm:
   * Directly by specifying a joint pose.
   * Specifying a target pose in space for the IK-solver to produce a trajectory.  
   * Planning a path with a set of waypoints in Cartesian coordinates for the end-effector to go through, subject to given parameters and constrains.
@@ -170,13 +170,32 @@ The rest of the features is out of the scope of this guide and can be explored d
 
 Use the launch file to bring up an iiwa model simulated in Gazebo
 
-    [TERMINAL 1] $ roslaunch mrc_moveit_tutorial iiwa_moveit.launch
+    [TERMINAL 1] $ roslaunch MRC_2021 iiwa_moveit.launch
 
-You can see the progress in the terminal output as different elements are being launched. There might be some warnings and an error about the `p` gain — don't worry about that for now.
-In addition, this should open 2 new windows: a Gazebo client with a model of the iiwa robot in an empty world, and an Rviz window showing Motion Planning interface panel.
+You can see the progress in the terminal output as different elements are being launched.
+There might be some warnings and an error about the `p` gain — don't worry about that for now.
+The phrase 'You can start planning now!' indicates that core libraries have successfully loaded.
+In addition, 2 new windows should open: a Gazebo client with a model of the iiwa robot in an empty world, and an Rviz window showing Motion Planning interface panel.
+Arrange the windows in such a way that you can see the robot model in both windows, as well as the output in the terminal.
+
+<p align="center">
+  <img src="figures/pt3/iiwa_moveit.png">
+</p>
+
+In order to run the examples provided with the package, the Python scripts need to have correct permissions (remember Part 1?).
+In a new terminal, run the following command (note that * means everything in that folder):
+
+[TERMINAL 2] $ roscd MRC_2021/src/
+[TERMINAL 2] $ chmod +x *
+
+First, let's see a demo of the iiwa robot arm move group interface in action.
+
+    [TERMINAL 2] $ rosrun MRC_2021 iiwa_move_group_demo.py
+
+The move_group will be used to plan a series of movements and execute them. Gazebo always shows the actual position of the arm, while in Rviz, rather counterintuitively, it is shown as a transparent model.     
+Now let's look at the code in more detail.  
 
 <a name="ex3" />
-
 #### Exercise 3: ###
 
 
