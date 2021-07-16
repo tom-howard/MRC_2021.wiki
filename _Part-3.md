@@ -185,20 +185,20 @@ Arrange the windows in such a way that you can see the robot model in both windo
 In order to run the examples provided with the package, the Python scripts need to have correct permissions (remember Part 1?).
 In a new terminal, run the following command (note that * means everything in that folder):
 
-[TERMINAL 2] $ roscd MRC_2021/src/
-[TERMINAL 2] $ chmod +x *
+    [TERMINAL 2] $ roscd MRC_2021/src/
+    [TERMINAL 2] $ chmod +x *
 
 First, let's see a demo of the iiwa robot arm move group interface in action.
 
     [TERMINAL 2] $ rosrun MRC_2021 iiwa_move_group_demo.py
 
-The move_group will be used to plan a series of movements and execute them. Gazebo always shows the actual position of the arm, while in Rviz, rather counterintuitively, it is shown as a transparent model.     
+The move_group will be used to plan and execute a series of movements using different methods.
+Gazebo always shows the actual position of the arm, while in Rviz, rather counterintuitively, the actual position is shown with a transparent model.     
+
 Now let's look at the code in more detail.  
 
 <a name="ex3" />
 #### Exercise 3: ###
-
-
 
 
 <p align="center"><strong>~~~ End of Part 3 ~~~</strong></p>
