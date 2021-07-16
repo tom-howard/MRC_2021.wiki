@@ -18,14 +18,13 @@ The University Desktop Machines run on Windows 10, and we'll be using the [Windo
 
 ## Accessing a University Machine
 
-1. To access a University Remote Desktop Machine head to [Virtual Classroom 1](https://www.sheffield.ac.uk/findapc/cmis/rdp1) of the University's [Find a PC](https://www.sheffield.ac.uk/findapc/now) page. You will need to sign in using your University account credentials to access this page.
+> **Note:** *You may need to enable multi-factor authentication on your account in order for the remote desktop service to work. [See here for details on enabling MFA on your account](https://sites.google.com/sheffield.ac.uk/mfa/setting-up-mfa).*
 
-    >**Note:** *Only the computers in [Virtual Classroom 1](https://www.sheffield.ac.uk/findapc/cmis/rdp1) have the WSL-ROS environment installed, so don't bother trying any other rooms!*
-
+1. To access a University Remote Desktop Machine head to [Virtual Classroom 1](https://www.sheffield.ac.uk/findapc/cmis/rdp1) of the University's [Find a PC](https://www.sheffield.ac.uk/findapc/now) page. You will need to sign in using your University account credentials to access this page.  *Only the computers in [Virtual Classroom 1](https://www.sheffield.ac.uk/findapc/cmis/rdp1) have the WSL-ROS environment installed, so don't bother trying any other rooms!*
 1. You should see a long list of PCs.  Any that have a blue "Connect" button next to them are available to use.
 1. Click on the "Connect" button next to an available machine.  This will download a `.rdp` file to your computer.
 1. Once downloaded, double click on the `.rdp` file and log in to the PC using your university account credentials (you may need to look out for an MFA notification on your MFA-linked device).
-1. Once you are logged into the remote machine follow the steps in the [Launching WSL Section below](#run_wsl) to launch the WSL-ROS environment for these practical sessions. 
+1. Once you are logged into the remote machine follow the steps in the [Launching WSL Section below](#run_wsl) to launch the WSL-ROS environment for these training sessions. 
 1. At the end of the session, close the RDP connection and then close the Remote Desktop Connection app on your own machine.
 
 <a name="run_wsl" />
@@ -82,7 +81,7 @@ Simply [launch the WSL-ROS environment](#first_run) again if you happen to have 
 
 Enter `Y` to continue where you left off earlier, or `N` to start from a fresh installation.
 
->**Note:** *If you select `N` then any work that you have created in the existing environment will be deleted! Always make sure you backup your work using the procedure outlined below!*
+>**Note:** *If you select `N` then any work that you have created in the existing environment will be deleted! Always make sure you backup your work using [the procedure outlined above](#backup)!*
 
 If you want to resume on a *different* university machine then hopefully you [backed up your work as above](#backup) before logging off earlier. Once you have [launched the WSL-ROS environment](#first_run) on the new machine, then you can run a restore script to populate the fresh environment with the ROS files that you have created previously:
 
