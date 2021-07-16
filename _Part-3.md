@@ -143,24 +143,24 @@ The exercises that follow here will help you to get to grips with how to work wi
 ## Working with the KUKA iiwa robot arm
 
 To start working with the second robot in this tutorial, the KUKA iiwa robot arm, we will have to switch to a different set of packages.
-Assuming you have **TERMINAL 1** open (if not, just open one), navigate to directory called `iiwa_stack_ws` in the home folder:
+Assuming you have **TERMINAL 1** open (if not, just open a new one), navigate to directory called `iiwa_stack_ws` in the home folder:
 
     [TERMINAL 1] $ cd ~/iiwa_stack_ws
 
 This is a dedicated workspace for the so-called 'iiwa stack', a collection of packages developed for programming the iiwa robot in ROS, both in the real world and in the simulator.  
 The stack is based on **MoveIt**, an industry standard ROS library for programming industrial robots, specifically manipulators. It covers various areas, including motion planning, manipulation, 3D perception, kinematics, control and navigation.  
 
-For the purposes of this tutorial, we look at one of the simplest MoveIt user interfaces, a Python-based Move Group Interface.
-This package is available in the `code` section of this repo, simply clone it using the following commands to get started:
+For the purposes of this tutorial, we will look at one of the simplest MoveIt user interfaces, a Python-based Move Group Interface (based on the official [docs](http://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/move_group_python_interface/move_group_python_interface_tutorial.html)).
+This package is available in the `Code` section of this repo, you can clone and build it using the following commands:
 
     [TERMINAL 1] $ cd ~/iiwa_stack_ws/src
     [TERMINAL 1] $ git clone https://github.com/tom-howard/MRC_2021
     [TERMINAL 1] $ catkin build
 
-The package contains a launch file to launch a model of "iiwa14" in Gazebo and some Python scripts that focus on three particular ways of controlling the iiwa arm:
+The package contains a .launch file to launch a model of "iiwa14" in Gazebo and some Python scripts that focus on three particular ways of controlling the iiwa arm:
   * Directly by specifying a joint pose.
   * Specifying a target pose in space for the IK-solver to produce a trajectory.  
-  * Planning a path with a set of waypoints in Cartesian coordinates for the end-effector to go through, subject to given parameters and constrains.
+  * Planning a path with a set of waypoints in Cartesian coordinates for the end-effector to go through, subject to given parameters and constraints.
 
 The rest of the features is out of the scope of this guide and can be explored directly in the iiwa stack.
 
@@ -168,6 +168,7 @@ The rest of the features is out of the scope of this guide and can be explored d
 
 #### Exercise 2: Launching the iiwa arm in simulation ###
 
+Open a new terminal window and close old ones, to make sure ROS has found your new package all the latest changes applied  ()Close your terminal window and 
 Use the launch file to bring up an iiwa model simulated in Gazebo
 
     [TERMINAL 1] $ roslaunch MRC_2021 iiwa_moveit.launch
