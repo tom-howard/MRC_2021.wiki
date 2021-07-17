@@ -26,7 +26,7 @@
       <img src="figures/pt1/gazebo_tb3_emptyworld.png">
     </p>
 
-<a name="teleop" />
+    <a name="teleop" />
 
 1. With your Gazebo Simulation up and running, return to the terminal application and open up a new Ubuntu terminal instance (**TERMINAL 2**) by pressing the *New Tab* button: 
     
@@ -116,7 +116,7 @@ You can include multiple `<node>` tags in a `.launch` file in order to launch mu
 
 <a name="nodes" />
 
-*ROS Nodes* are executable programs that perform specific robot tasks and operations, such as remote (or *"teleoperational"*) control, as we have seen in the above example. 
+*ROS Nodes* are executable programs that perform specific robot tasks and operations, such as remote (or *"teleoperational"*) control, as we have just seen in the above example. 
 
 ## The *Publisher-Subscriber* communication method 
 
@@ -130,7 +130,7 @@ You can use the *ROS command* `rosnode` to view all the nodes that are currently
 
 You should currently have three terminal windows active: the first in which you launched the Gazebo simulation (**TERMINAL 1**), the second with your `turtlebot3_teleop` node active (**TERMINAL 2**), and the third where you explored the contents of the `turtlebot3_teleop` package directory (**TERMINAL 3**).  **TERMINAL 3** should now be idle.
 
-1. In **TERMINAL 3** enter `cd ~` to go back to your home directory (remember that `~` is an alias for this)
+1. In **TERMINAL 3** enter `cd ~` to go back to your home directory ([remember that `~` is an alias for this](Getting-Started#home_dir))
 1. Use the following command to have a look at what nodes are currently active:
 
         [TERMINAL 3] $ rosnode list
@@ -178,7 +178,7 @@ You should currently have three terminal windows active: the first in which you 
 
 1. We can use the `rosmsg` *ROS command* to provide further information about this message (or indeed any other message that we may be interested in):
 
-        [TERMINAL 4] $ rosmsg show geometry_msgs/Twist
+        [TERMINAL 4] $ rosmsg info geometry_msgs/Twist
 
     From this, we should obtain the following:
 
@@ -257,12 +257,9 @@ In the following exercises we will create some simple publisher and subscriber n
     
 1. We can now open this file in a text editor. In this case we will use *[Atom](https://atom.io/)*.  Launch this app now from **TERMINAL 1** now:
 
-        [TERMINAL 1] $ atm
+        [TERMINAL 1] $ atm .
 
-1. Then we need to open the `publisher.py` file that we have just created.  You can do this by either navigating to it using the file tree to the left-hand-side of the Atom window, or by entering the following in **TERMINAL 1**:
-
-        [TERMINAL 1] $ atm publisher.py
-
+1. Then open the `publisher.py` file that should be visible in the file tree on the left hand side.
 1. Once opened, copy the code provided [here](Part-1-Publisher-Node) into the empty file and save it.
     **Note:** *It is important that you understand how this code works, so you should have a look at the [explainer](Part-1-Publisher-Node#explainer), provided below the code.*
     
@@ -333,7 +330,7 @@ You will now create another node to *subscribe* to the `/chatter` topic and acce
 
 1. Use `rosrun` (remember: `rosrun [package name] [script name]`) to run your newly created `subscriber.py` node. If your publisher and subscriber nodes are working correctly then you should see a continuous stream of messages in the terminal.
     
-1. As before, we can find out what nodes are running on our system by using the `$ rosnode list` command. Open a new terminal window (**TERMINAL 4**), run this and see if you can identify the nodes that you have just launched.
+1. As before, we can find out what nodes are running on our system by using the `$ rosnode list` command. Run this in **TERMINAL 4** and see if you can identify the nodes that you have just launched.
 
 1. Finally, close down your publisher and subscriber nodes and the ROS Master by entering `Ctrl+C` in Terminals 1, 2 and 3.
 
@@ -349,20 +346,20 @@ The ROS Master *always* needs to be running in order for any other nodes to be a
 
 #### Exercise 6: Creating a launch file
 
-1. In **TERMINAL 1**, use `roscd` to navigate to the `ros_training` package directory.
+1. In **TERMINAL 1**, use `roscd` to navigate to the root of the `ros_training` package directory.
 1. Use the Linux `mkdir` command to create a new directory here called `launch`:
 
         [TERMINAL 1] $ mkdir launch
 
 1. Use the `cd` command to enter the launch folder that you have just created, then use the `touch` command (in the same way as before) to create a new, empty file called `pub_sub.launch`.
-1. Open this launch file in Atom and enter the following text:
+1. Open this launch file in Atom (`[TERMINAL 1] $ atm pub_sub.launch`) and enter the following text:
 
         <launch>
           <node pkg="ros_training" type="publisher.py" name="pub_node"  output="screen">
           </node>
         </launch>
 
-1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch [package name] [launch file]`).  If everything looks OK then carry on to the next step.
+1. Use `roslaunch` to launch this file and test it out as it is (remember: `roslaunch [package name] [launch file]`).  If everything looks OK then close it down again and carry on to the next step.
 1. The launch file that you have just created should launch the `publisher.py` node, but not the `subscriber.py` node.  Add another `<node>` tag to the file, formatted in order to launch the subscriber node as well.
 1. The publisher and subscriber nodes and the *ROS Master* can now all be launched with the `roslaunch` command and the `pub_sub.launch` file that you have now created!
 1. Launch this in **TERMINAL 1** and then use `$ rosnode list` in **TERMINAL 2** to check that everything has worked correctly.

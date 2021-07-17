@@ -79,27 +79,27 @@ Another topic that should have appeared when you ran the `rostopic list` command
         [TERMINAL 2] $ rostopic echo -c /odom
 
     Expand the terminal window as necessary so that you can see the whole topic message (it starts with `header` and ends with `---`).  ***What does the `-c` option in the command above actually do?***
-1. Now, you need to launch a new terminal window, but as a *new instance* so that you can view it alongside **TERMINAL 2**. From **TERMINAL 2** press the "New Tab" button whilst pressing the `Shift` key to launch the new terminal instance in a new window (or use the `Ctrl+Shift+N` keyboard shortcut). We'll call this one **TERMINAL 2b**.  Arrange both windows side-by-side so you can see what's happening in both.
-1. In **TERMINAL 2b** launch the `keyboard_teleop` node [as you did earlier](Part-1#teleop):
+1. Now, you need to launch a new terminal window, but as a *new instance* so that you can view it alongside **TERMINAL 2**. Click the Windows Start Menu button and start typing "windows terminal", then launch the app when it appears in the list. We'll call this one **WT(B)**.  Arrange both windows side-by-side so you can see what's happening in both.
+1. In **WT(B)** launch the `keyboard_teleop` node [as you did earlier](Part-1#teleop):
 
-        [TERMINAL 2b] $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
+        [WT(B)] $ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 
-1. In **TERMINAL 2b** enter `A` a couple of times to make the robot rotate on the spot.  Observe how the odometry data changes (in **TERMINAL 2**).  Is there anything in the `twist` part of the `/odom` message that corresponds to the `angular vel` that you are setting in **TERMINAL 2b**?
-1. Now press the `S` key to halt the robot, then press `W` a couple of times to make the robot drive forwards.  How does the `twist` part of the message now correspond to the `linear vel` setting in **TERMINAL 2b**?
-1. Now press `D` a couple of times and your robot should start to move in a circle.  What linear and angular velocities are you requesting in **TERMINAL 2b** and how are these represented in the `twist` part of the `/odom` message?  What about the `pose` part of the message?  How is this data changing as your robot moves in a circular path, ***what do you think this tells you?***
-1. Press `S` in **TERMINAL 2b** to halt the robot (but leave the keyboard teleop node running).  Then, press `Ctrl+C` in **TERMINAL 2** to shutdown the `rostopic echo` node.
+1. In **WT(B)** enter `A` a couple of times to make the robot rotate on the spot.  Observe how the odometry data changes (in **TERMINAL 2**).  Is there anything in the `twist` part of the `/odom` message that corresponds to the `angular vel` that you are setting in **WT(B)**?
+1. Now press the `S` key to halt the robot, then press `W` a couple of times to make the robot drive forwards.  How does the `twist` part of the message now correspond to the `linear vel` setting in **WT(B)**?
+1. Now press `D` a couple of times and your robot should start to move in a circle.  What linear and angular velocities are you requesting in **WT(B)** and how are these represented in the `twist` part of the `/odom` message?  What about the `pose` part of the message?  How is this data changing as your robot moves in a circular path, ***what do you think this tells you?***
+1. Press `S` in **WT(B)** to halt the robot (but leave the keyboard teleop node running).  Then, press `Ctrl+C` in **TERMINAL 2** to shutdown the `rostopic echo` node.
 1. Next, with the robot stationary, use `rosrun` to run a Python node that takes a snapshot of the robot's current odometry data:
 
         [TERMINAL 2] $ rosrun com2009_odometry_example robot_start_pose.py
 
     ***Consider the output of this node and what this tells you about what the node is actually doing.***
-1. Now (using the keyboard teleop node in **TERMINAL 2b**), drive your robot back to the origin of its world (where the blue, green and red lines meet).
+1. Now (using the keyboard teleop node in **WT(B)**), drive your robot back to the origin of its world (where the blue, green and red lines meet).
 1. Now, from the window containing **TERMINAL 2**, open a new terminal window (**TERMINAL 3**) to run another Python node to take another snapshot of the robot's current odometry data. This node will now also compare this to the data obtained by the `robot_start_pose` node that was launched earlier:
 
         [TERMINAL 3] $ rosrun com2009_odometry_example robot_end_pose.py
 
     The output of this node should provide you with a summary of how the robot's odometry has just changed in between running the two `com2009_odometry_example` nodes.  The `start` and `end` columns provide a summary of the odometry data that was obtained before and after the robot was moved and the `delta` column shows the difference between the two.  ***Which odometry parameters haven't changed, and is this as you would expect (considering the robot's principal axes [as illustrated above](#fig_principal_axes))?***
-1. Press `Ctrl+C` in **TERMINAL 2**, **3** and **2b**, to stop the `robot_start_pose`, `robot_end_pose` and `turtlebot3_teleop` nodes and close down the **TERMINAL 2b** window.
+1. Press `Ctrl+C` in **TERMINAL 2** and **WT(B)**, to stop the `robot_start_pose` and `turtlebot3_teleop` nodes and close down the **WT(B)** terminal instance.
 
 <a name="odometry" />
 
@@ -163,7 +163,7 @@ Earlier you learnt how to create a package and build simple nodes in Python to p
         [TERMINAL 2] $ touch odom_subscriber.py
 
 1. [In the same way as last time](Part-1#chmod), make this file executable using the Linux `chmod` command.
-1. Launch Atom (`$ atm`), open the `odom_subscriber.py` file and copy the [basic subscriber code](Part-1-Subscriber-Node).
+1. Launch Atom (`$ atm .`), open the `odom_subscriber.py` file and copy the [basic subscriber code](Part-1-Subscriber-Node).
 1. Now, edit the code to *subscribe to* and *print out* odometry data to the terminal:
     * You will need to make sure that you are importing the correct message type at the start of your code so that you can work with the Odometry data. Be aware that the `Odometry` message is part of the `nav_msgs` library. If you need help, have a look at [this explainer](Part-2-Odometry-Explained).
     * Your Python node should convert the raw odometry data to a <code>(x,y,&#952;<sub>z</sub>)</code> format using the `euler_from_quaternion` function from the `tf.transformations` library (remember that <code>&#952;<sub>z</sub></code> is the same as *Yaw*).  If you aren't sure how to do this, why not have a look at the source code for the `com2009_odometry_example` nodes that you used in [Exercise 1](#ex1).  Remember that you can navigate to this package using the `roscd` command, and then locate the source code contained with it (in the `src` directory).
@@ -218,7 +218,7 @@ You will now create another node to control the motion of your TurtleBot3 by pub
 
 ## The LiDAR Sensor and `LaserScan` Data
 
-You will also recall from the [Introducing the Robots](Home#tb3) Section of this Wiki that the robot here is equipped with a *LiDAR sensor* which tells us how far away from the robot any obstacles are in it's environment. The [Kuka iiwa Robot Arm](Home#iiwa) that you will be working with during the challenge over the next two days is also equipped with a LiDAR sensor, so it's relevant to you now to know how to deal with the data that this sensor generates and what this all means.  In this section we'll talk about this in relation to the TurtleBot3 robot, but the principles are the same and should be transferable to the robot arm system.
+You will also recall from the [Introducing the Robots](Home#tb3) Section of this Wiki that the robot here is equipped with a *LiDAR sensor* which tells us how far away from the robot any obstacles are in it's environment. The [KUKA iiwa Robot Arm](Home#iiwa) that you will be working with during the challenge over the next two days is also equipped with a LiDAR sensor, so it's relevant to you now to know how to deal with the data that this sensor generates and what this all means.  In this section we'll talk about this in relation to the TurtleBot3 robot, but the principles are the same and should be transferable to the robot arm system.
 
 <a name="rviz" />
 
@@ -326,13 +326,13 @@ The main thing you'll notice here is that there's way too much information, upda
 
 What you may also notice is several `inf` values scattered around the array.  This represents sensor readings that were *greater than* the distance specified by `range_max`, so the sensor couldn't report a distance measurement in these cases.
 
-Stop the `rostopic echo` command from running in the terminal window by entering `Ctrl+C`.
+Stop all processes from running in all active terminals now by entering `Ctrl+C` in each of them.
 
 <a name="ex5" />
 
 #### Exercise 5: "Closed-Loop Control"
 
-Using the LiDAR data and what we now know about how to make a robot move, we are now going to construct a new node that will make the robot turn on the spot until it is directly facing a pillar in an environment.  Close down all ROS processes that are currently running in all terminals before you start on this.
+Using the LiDAR data and what we now know about how to make a robot move, we are now going to construct a new node that will make the robot turn on the spot until it is directly facing a pillar in an environment.  *Make sure that you have closed down all ROS processes in all terminals before you start on this*.
 
 1. Launch the empty world environment again using the following command in **TERMINAL 1**:
 
@@ -359,6 +359,23 @@ Using the LiDAR data and what we now know about how to make a robot move, we are
 1. You now need to build a subscriber into this node as well. Recall what you did in [Exercise 2](#ex2), adapting the approach here to this time extract `LaserScan` data from the `/scan` topic. You will need to program a callback function for this subscriber, and you might want to have a look at [this example of how to approach this](Part-2-LaserScan-Data).
 
 1. Your node should make the robot turn on the spot (slowly) until it detects (from the `LaserScan` data) that it is directly facing the box that you have placed nearby. Use a `shutdown_function()` to make the robot stop and terminate the node once the correct condition is met.
+
+1. ***Want to see your code working on a real robot?!*** If you've managed to get this working in simulation and you'd like to see it in action on a real TurtleBot3 robot in the lab then follow the steps below to make a copy of your ROS package to send across to us!
+    1. Navigate to the Linux *Home* directory:
+
+            [TERMINAL 2] $ cd ~
+
+    1. Use the following command to make a `.tar` archive of your package:
+
+            [TERMINAL 2] $ tar -cvf {my name}.tar ~/catkin_ws/src/ros_training
+        
+        (replacing `{my name}` with ***your name***!)
+    
+    1. To locate the file you have just created, open the Home directory in Windows Explorer:
+
+            [TERMINAL 2] $ explorer.exe .
+
+    1. Copy the `.tar` file from here to your desktop, then send it to us!
 
 <p align="center"><strong>~~~ End of Part 2 ~~~</strong></p>
 
