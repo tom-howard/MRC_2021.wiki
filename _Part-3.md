@@ -1,9 +1,9 @@
-# Robot Arms and the MoveIt Library
+# Robot Arms and the MoveIt! Library
 
 ## Quick Links
 
 * [Exercise 1: Launching an Action Server and calling it from the command line](#ex1)
-* [Exercise 2: ###](#ex2)
+* [Exercise 2: Working with KUKA iiwa in simulation](#ex2)
 * [Exercise 3: ###](#ex3)
 
 ## Getting Started
@@ -45,11 +45,11 @@ Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the e
 	1. In **TERMINAL 1**, navigate to the `com2009_actions` package directory:
 
 			[TERMINAL 1] $ cd ~/catkin_ws/src/com2009/com2009_actions
-	
+
 	1. Then pull down the updates from GitHub:
 
 			[TERMINAL 1] $ git pull
-		
+
 		Sorted!
 
 1. Now, use the following launch file to launch the robot into a simulated world and *also* launch an action server at the same time:
@@ -125,7 +125,7 @@ Here we'll use an *action server* to make the TurtleBot3 Waffle robot scan the e
 
             [WT(B)] $ cd ~/myrosdata/actions
 
-    1. Have a look at the contents of the directory using `ll` (a handy alias for the `ls` command):
+    1. Have a look at the contents of the directory using `ll` (a handy alias for the `ls` command with a few extra arguments):
 
             [WT(B)] $ ll
 
@@ -146,66 +146,116 @@ ROS Actions are great for making a robot perform a pre-defined task that may tak
 
 You'll therefore be interacting with ROS Actions during the challenge over the next two days as you work with the KUKA iiwa Robot Arm. You won't necessarily need to know all the specifics that we have talked about here about how ROS Actions work in order to bring the robot arm to life, but it's worth appreciating what's going on here.
 
-The exercises that follow here will help you to get to grips with how to work with the KUKA iiwa robot arm and interact with the APIs that you will work with during the challenge to bring this to life (safely!).  
-
-## Working with the KUKA iiwa robot arm
+### MoveIt! overview
 
 To start working with the second robot in this tutorial, the KUKA iiwa robot arm, we will have to switch to a different set of packages.
 Assuming you have **TERMINAL 1** open (if not, just open a new one), navigate to directory called `iiwa_stack_ws` in the home folder:
 
     [TERMINAL 1] $ cd ~/iiwa_stack_ws
 
-This is a dedicated workspace for the so-called 'iiwa stack', a collection of packages developed for programming the iiwa robot in ROS, both in the real world and in the simulator.  
-The stack is based on **MoveIt**, an industry standard ROS library for programming industrial robots, specifically manipulators. It covers various areas, including motion planning, manipulation, 3D perception, kinematics, control and navigation.  
+This is a dedicated workspace for the so-called _iiwa stack_, a collection of packages developed for programming the iiwa robot in ROS, both in the real world and in the simulator.  
+The stack is based on **MoveIt!**, an industry standard ROS library for programming industrial robots, specifically manipulators. It covers various areas, including motion planning, manipulation, 3D perception, kinematics, control and navigation.
 
-For the purposes of this tutorial, we will look at one of the simplest MoveIt user interfaces, a Python-based Move Group Interface (based on the official [docs](http://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/move_group_python_interface/move_group_python_interface_tutorial.html)).
-This package is available in the `Code` section of this repo, you can clone and build it using the following commands:
+Have a look at the following diagram for a bird's eye overview of how MoveIt! works (adapted from the official [docs](https://moveit.ros.org/documentation/concepts/)).
+
+<p align="center">
+  <b> MoveIt! System Architecture </b>
+  <img src="figures/pt3/moveit_pipeline.png"> <br>
+ </p>
+
+They key component here is the **Move Group** node. The term _group_ here refers to a collection of joints and links that form a part of the robot's body.  
+Typically, two common groups are identified when it comes to robot arms: the `manipulator` and `end_effector` groups.
+These can be linked to a `move_base` node if the robot is attached to a mobile base/moving platform, however in our case we assume the robot is static.  
+
+The **Move Group** node serves as an integrator: pulling all the individual components together to provide a set of ROS actions and services for users to use.
+
+<p align="center">
+  <b> Move Group Architecture </b>
+  <img src="figures/pt3/move_group.png"> <br>
+ </p>
+
+As can been seen in the figure, MoveIt! can be configured through the ROS parameter server to a particular robot by using its URDF and SRDF models, as well other configuration information, such as joint limits, kinematics, motion planning, perception, etc.
+
+There are at least three established ways a user interact can interact with the `move_group`: through the native C++ `move_group_interface`; through the Python wrapper package `moveit_commander`, or through the Motion Planning Panel in Rviz GUI.
+Throughout the rest of this tutorial we will be using the `moveit_commander` package, as it strikes a balance between flexibility and user-friendliness.
+
+Among all the various things that the `move_group` does the three most important and relevant to the end user are **MoveGroupAction**, **PickAction** and **PlaceAction**.
+These are ROS Action Servers that handle the incoming requests to plan and execute movements, corresponding to the movement type.  
+
+The rest of the tutorial will focus on the **MoveGroupAction** library.
+**Pick** and **Place** are specific to the end effector, and so these topics will be covered in Days 2 and 3.
+The exercises that follow here will help you to get to grips with how to work with the KUKA iiwa robot arm and interact with the APIs that you will work with during the challenge to bring this to life (safely!).  
+
+## Working with the KUKA iiwa robot arm
+
+For the purposes of this tutorial we have decided to cover three main methods of how one might control a robot arm with **MoveIt!** through the `move_group`, namely:
+ * Direct control by specifying a joint pose.
+ * Specifying a target pose in space, to which the IK-solver will produce a trajectory from the current pose.  
+ * Planning a path with a set of waypoints in Cartesian coordinates for the end-effector to go through, subject to given parameters and constraints.
+
+A few demos from the official Python Move Group [docs](http://docs.ros.org/en/melodic/api/moveit_tutorials/html/doc/move_group_python_interface/move_group_python_interface_tutorial.html) were adapted for our KUKA iiwa robot arm (14kg model) and bundled together with a `.launch` file to launch a model of "iiwa14" in Gazebo.
+
+The resulting `MRC_2021` package is available in the `Code` section of this repo, which you can clone and build using the following commands:
 
     [TERMINAL 1] $ cd ~/iiwa_stack_ws/src
     [TERMINAL 1] $ git clone https://github.com/tom-howard/MRC_2021
     [TERMINAL 1] $ catkin build
 
-The package contains a .launch file to launch a model of "iiwa14" in Gazebo and some Python scripts that focus on three particular ways of controlling the iiwa arm:
-  * Directly by specifying a joint pose.
-  * Specifying a target pose in space for the IK-solver to produce a trajectory.  
-  * Planning a path with a set of waypoints in Cartesian coordinates for the end-effector to go through, subject to given parameters and constraints.
+## **Add more??**
 
 The rest of the features is out of the scope of this guide and can be explored directly in the iiwa stack.
-
 <a name="ex2" />
 
-#### Exercise 2: Launching the iiwa arm in simulation ###
+#### Exercise 2: Working with KUKA iiwa in simulation ###
 
-Open a new terminal window and close old ones, to make sure ROS has found your new package all the latest changes applied  ()Close your terminal window and 
-Use the launch file to bring up an iiwa model simulated in Gazebo
+Once you've compiled the tutorial package, open a new terminal window and close the old ones, to make sure all the latest changes have applied and ROS can find your new package.  
+Use the `iiwa_moveit.launch` file to bring up an iiwa model simulated in Gazebo
 
-    [TERMINAL 1] $ roslaunch MRC_2021 iiwa_moveit.launch
+    [new TERMINAL 1] $ roslaunch MRC_2021 iiwa_moveit.launch
 
 You can see the progress in the terminal output as different elements are being launched.
-There might be some warnings and an error about the `p` gain — don't worry about that for now.
-The phrase 'You can start planning now!' indicates that core libraries have successfully loaded.
-In addition, 2 new windows should open: a Gazebo client with a model of the iiwa robot in an empty world, and an Rviz window showing Motion Planning interface panel.
-Arrange the windows in such a way that you can see the robot model in both windows, as well as the output in the terminal.
+You might see a few warnings and an error about the `p` gain —  safely ignore that.
+
+The phrase _**'You can start planning now!'**_ indicates that core libraries have been successfully loaded.
+In addition, 2 new windows should open: a Gazebo client with a model of the iiwa robot in an empty world, and an Rviz window showing Motion Planning interface panel, also with a robot model.
+Rearrange the windows in such a way that you can see the robot model in both windows, as well as the output in the terminal.
 
 <p align="center">
   <img src="figures/pt3/iiwa_moveit.png">
 </p>
 
-In order to run the examples provided with the package, the Python scripts need to have correct permissions (remember Part 1?).
-In a new terminal, run the following command (note that * means everything in that folder):
+You can open a new terminal tab in and have a look at all the new ROS nodes, topics, services and parameters that have been created:
 
-    [TERMINAL 2] $ roscd MRC_2021/src/
-    [TERMINAL 2] $ chmod +x *
+    [TERMINAL 2] $ rosnode list
+    [TERMINAL 2] $ rostopic list
+    [TERMINAL 2] $ rosparam list
+    [TERMINAL 2] $ rosservice list
 
-First, let's see a demo of the iiwa robot arm move group interface in action.
+Don't worry if you start to feel a bit swamped; we won't be using much of these controls directly!
 
-    [TERMINAL 2] $ rosrun MRC_2021 iiwa_move_group_demo.py
+##### Demos
 
-The move_group will be used to plan and execute a series of movements using different methods.
-Gazebo always shows the actual position of the arm, while in Rviz, rather counterintuitively, the actual position is shown with a transparent model.     
+In order to run the demos provided with the package, the Python scripts need to have correct permissions (remember Part 1?).
+In a new terminal tab, run the following command:
 
-Now let's look at the code in more detail.  
+    [TERMINAL 3] $ roscd MRC_2021/src/
+    [TERMINAL 3] $ chmod +x *
 
+> **Note:** Star symbol (*) means 'select everything in that folder'
+
+Now, let's see a demo of the iiwa robot arm Move Group in action. Open a new terminal and run the following command:
+
+    [TERMINAL 3] $ rosrun MRC_2021 iiwa_move_group_demo.py
+
+You should see a series of movements performed by the `move_group` node, using the three different methods, explained above.
+> **Note:** *Gazebo always shows the actual position of the arm; while in Rviz, rather counterintuitively, the actual position is shown as the end point of a transparent trajectory.*
+
+Occasionally, you might see a message with the following text:  
+> [INFO] ABORTED: Solution found, but controller failed during execution
+
+As the long the final position is reached with an acceptable tolerance, these messages can be safely ignored.
+
+The code in this demo is explained in more detail [**here**](Part-3-MoveGroup-DemoExplained).
 <a name="ex3" />
 #### Exercise 3: ###
 
