@@ -23,7 +23,7 @@ If we have provided you with a temporary university computing account, then plea
 
 1. **OPT IN AND ENROL YOUR COMPUTER ACCOUNT**
 
-    You should now opt in and enrol your temporary university computer account, but **only once you have read and confirmed the following**:
+    You should now opt in and enrol your temporary university computer account via the link below, but **only once you have read and confirmed the following**:
 
     * You must have followed steps 1 and 2 first.
     * Once started, you must complete this enrolment process in order to maintain access to the account.
