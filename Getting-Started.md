@@ -10,15 +10,18 @@ We will also be programming robots using *Python*, but again, we'll help you out
 
 We'll be accessing the ROS Training Environment on University of Sheffield Desktop Computers (in [The Diamond Building](https://www.sheffield.ac.uk/engineering/diamond/laboratories)). While you won't be able to visit the Diamond building physically, you will be able to access the university machines remotely using the [University Remote Desktop Service](https://www.sheffield.ac.uk/it-services/remote/remote-desktop).
 
-If you are already a student at the University of Sheffield then you will need to use your university account credentials to access this service (and make sure that you have already [set up MFA](https://sites.google.com/sheffield.ac.uk/mfa/setting-up-mfa?pli=1)). If you *aren't* a member of the university then you should have already been provided with a temporary computing account for this ROS training day, and you should use this to access the remote machines.
+If you are already a student at the University of Sheffield then you will need to use your university account credentials to access this service (and make sure that you have already [set up MFA](https://sites.google.com/sheffield.ac.uk/mfa/setting-up-mfa?pli=1)). If you *aren't* a member of the university then you should have already been provided with a temporary computing account for this ROS training day, and you should use this to access the remote machines (in this case, have a look at [these instructions for setting up MFA on the temporary account](Setting-up-MFA)).
 
-> **Note:** *Please contact a member of the training team if you are having trouble accessing the remote desktop service.*
+> **Note:** *If you are having trouble accessing the remote desktop service then the training team will do their best to help you with this on the day.*
 
 The University Desktop Machines run on Windows 10, and we'll be using the [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/) to run a customized Ubuntu/Linux environment within this. We'll refer to this ROS Training Environment as ***WSL-ROS*** throughout this Wiki.
 
 ## Accessing a University Machine
 
-> **Note:** *You may need to enable multi-factor authentication on your account in order for the remote desktop service to work. [See here for details on enabling MFA on your account](https://sites.google.com/sheffield.ac.uk/mfa/setting-up-mfa).*
+*You may need to enable multi-factor authentication on your account in order for the remote desktop service to work. For details on enabling MFA on your account, please see the following links:* 
+
+* [Current members of the University](https://sites.google.com/sheffield.ac.uk/mfa/setting-up-mfa)
+* [External participants](Setting-up-MFA).	
 
 1. To access a University Remote Desktop Machine head to [Virtual Classroom 1](https://www.sheffield.ac.uk/findapc/cmis/rdp1) of the University's [Find a PC](https://www.sheffield.ac.uk/findapc/now) page. You will need to sign in using your University account credentials to access this page.  *Only the computers in [Virtual Classroom 1](https://www.sheffield.ac.uk/findapc/cmis/rdp1) have the WSL-ROS environment installed, so don't bother trying any other rooms!*
 1. You should see a long list of PCs.  Any that have a blue "Connect" button next to them are available to use.
