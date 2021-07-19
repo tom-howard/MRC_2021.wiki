@@ -37,8 +37,8 @@ You can see one of these robots in action in [this video](https://digitalmedia.s
 
 <a name="iiwa" />
 
-### KUKA LBR iiwa
-In Part 3 of this tutorial (and in the actual challenge!) you will be working with KUKA's _LBR iiwa_ robotic arm.
+### KUKA LBR iiwa Robot Arm
+In Part 3 of this tutorial (and in the actual challenge!) you will be working with KUKA's LBR iiwa robotic arm.
 KUKA is well-known manufacturer of industrial robots and solutions for factory automation, and LBR iiwa is the first series-produced industrial robot (premiered in 2013), aimed specifically at safe Human-Robot Collaboration (HRC).
 LBR stands for "Leichtbauroboter" (German for lightweight robot), iiwa for "intelligent industrial work assistant".  
 
@@ -55,7 +55,7 @@ LBR stands for "Leichtbauroboter" (German for lightweight robot), iiwa for "inte
     * Position controller: conventional movement to the desired position with the programmed velocity
     * Gravity compensation controller: compensating the weight of the load precisely so that it can be moved by exerting a minimum of external force.
     * Compliance controller: compliance of the LBR iiwa can be configured both translationally and rotationally for all axes separately, thus optimizing adaptation of the characteristics of the robot to the specific task. It is also possible to activate a defined force and superpose it on a motion.
-* The robot is available in two versions with payload capacities of 7 and 14 kilograms. We will use the 14 kg version, or "iiwa14", as it is referred in the code.
+* The robot arm is available in two versions with payload capacities of 7 and 14 kilograms. We will use the 14 kg version, or "iiwa14", as it is referred in the code.
 * High precision and repeatability of movements (± 0.1mm).
 * Flexibility in the choice of end effectors.
 
