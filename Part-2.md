@@ -336,7 +336,7 @@ Using the LiDAR data and what we now know about how to make a robot move, we are
 
 1. Launch the empty world environment again using the following command in **TERMINAL 1**:
 
-        [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_world.launch
+        [TERMINAL 1] $ roslaunch turtlebot3_gazebo turtlebot3_empty_world.launch
 
 1. In Gazebo, use the "Box" tool in the top toolbar to place a box in front of the robot:
 
