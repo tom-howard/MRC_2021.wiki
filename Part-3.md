@@ -263,7 +263,8 @@ For example, one can monitor the progress of a task execution by asking the serv
 
     [TERMINAL 2] $ rostopic echo /iiwa/move_group/feedback
 
-> **Note:** *Gazebo always shows the actual position of the arm; while in Rviz, rather counterintuitively, the actual position is shown as the end point of a transparent trajectory.*
+> **Note:** *Gazebo always shows the actual position of the arm; while in Rviz, rather counterintuitively, the actual position is shown as the end point of a transparent trajectory.  
+You can untick the Rviz animation loop in MotionPlanning -> Planned Path panel*
 
 Looking at the terminal output can help clarify the various stages of the demo.
 Occasionally, you might see a message with the following text:  
